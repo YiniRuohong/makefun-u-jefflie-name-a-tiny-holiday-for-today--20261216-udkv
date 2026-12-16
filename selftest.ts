@@ -1,4 +1,5 @@
 import { validateSentence } from "./validate.ts";
+import { SENTENCE } from "./sentence.ts";
 
 type Case = {
   name: string;
@@ -11,7 +12,7 @@ const TOO_LONG: string = "x".repeat(200);
 const CASES: Case[] = [
   { name: "empty string is rejected", input: "", shouldThrow: true },
   { name: "200 characters is rejected", input: TOO_LONG, shouldThrow: true },
-  { name: "valid 1-199 characters is accepted", input: "Cold Tea Day.", shouldThrow: false },
+  { name: "valid 1-199 characters is accepted", input: SENTENCE, shouldThrow: false },
 ];
 
 let failures = 0;
