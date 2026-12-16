@@ -1,9 +1,11 @@
+// main.ts — resolves the output path, validates the bounty sentence, creates
+// any missing parent directories, writes the sentence plus a trailing newline,
+// and prints the sentence length along with the path it wrote to.
+
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { SENTENCE } from "./sentence.ts";
 import { validateSentence } from "./validate.ts";
-
-const ENTRY: string = SENTENCE;
 
 const DEFAULT_OUTPUT_PATH: string = "/output/entry.txt";
 
@@ -19,10 +21,11 @@ function resolveOutputPath(): string {
 
 function main(): void {
   const outputPath = resolveOutputPath();
-  validateSentence(ENTRY);
+  validateSentence(SENTENCE);
   mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, ENTRY, "utf8");
-  console.log(ENTRY.length);
+  writeFileSync(outputPath, SENTENCE + "\n", "utf8");
+  console.log(outputPath);
+  console.log(SENTENCE.length);
 }
 
 main();
